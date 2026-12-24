@@ -1,0 +1,2799 @@
+{
+  "get_corpus_coverage": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 25,
+              "pattern": "^[A-Za-z0-9.:\\-]+$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ticker"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "locations": {
+      "ticker": "query"
+    }
+  },
+  "search_corpus": {
+    "input_schema": {
+      "properties": {
+        "tickers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 10,
+          "title": "Tickers"
+        },
+        "company": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 2
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Company"
+        },
+        "document_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "title": "Document Ids"
+        },
+        "document_types": {
+          "items": {
+            "type": "string",
+            "enum": [
+              "annual",
+              "interim",
+              "quarterly",
+              "current"
+            ]
+          },
+          "type": "array",
+          "maxItems": 4,
+          "title": "Document Types"
+        },
+        "languages": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 10,
+          "title": "Languages"
+        },
+        "published_from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Published From"
+        },
+        "published_to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Published To"
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "As Of"
+        },
+        "report_period": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^20\\d{2}(?:Q[1-4]|-\\d{2}-\\d{2})?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Report Period"
+        },
+        "period_months": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "enum": [
+                3,
+                6,
+                9,
+                12
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Period Months"
+        },
+        "query": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000,
+              "minLength": 2
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Query"
+        },
+        "exact_phrase": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 200,
+              "minLength": 2
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Exact Phrase"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "hybrid",
+            "lexical",
+            "semantic"
+          ],
+          "title": "Mode",
+          "default": "hybrid"
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 20.0,
+          "minimum": 1.0,
+          "title": "Limit",
+          "default": 8
+        },
+        "include_context": {
+          "type": "boolean",
+          "title": "Include Context",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "CorpusSearchInput",
+      "required": [],
+      "oneOf": [
+        {
+          "required": [
+            "query"
+          ]
+        },
+        {
+          "required": [
+            "exact_phrase"
+          ]
+        }
+      ]
+    },
+    "locations": {
+      "tickers": "body",
+      "company": "body",
+      "document_ids": "body",
+      "document_types": "body",
+      "languages": "body",
+      "published_from": "body",
+      "published_to": "body",
+      "as_of": "body",
+      "report_period": "body",
+      "period_months": "body",
+      "query": "body",
+      "exact_phrase": "body",
+      "mode": "body",
+      "limit": "body",
+      "include_context": "body"
+    }
+  },
+  "search_corpus_documents": {
+    "input_schema": {
+      "properties": {
+        "tickers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 10,
+          "title": "Tickers"
+        },
+        "company": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 2
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Company"
+        },
+        "document_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "title": "Document Ids"
+        },
+        "document_types": {
+          "items": {
+            "type": "string",
+            "enum": [
+              "annual",
+              "interim",
+              "quarterly",
+              "current"
+            ]
+          },
+          "type": "array",
+          "maxItems": 4,
+          "title": "Document Types"
+        },
+        "languages": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 10,
+          "title": "Languages"
+        },
+        "published_from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Published From"
+        },
+        "published_to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Published To"
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "As Of"
+        },
+        "report_period": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^20\\d{2}(?:Q[1-4]|-\\d{2}-\\d{2})?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Report Period"
+        },
+        "period_months": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "enum": [
+                3,
+                6,
+                9,
+                12
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Period Months"
+        },
+        "query": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000,
+              "minLength": 2
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Query"
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 50.0,
+          "minimum": 1.0,
+          "title": "Limit",
+          "default": 10
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cursor"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "CorpusDocumentsInput",
+      "required": [],
+      "anyOf": [
+        {
+          "required": [
+            "query"
+          ]
+        },
+        {
+          "required": [
+            "company"
+          ]
+        },
+        {
+          "required": [
+            "tickers"
+          ]
+        },
+        {
+          "required": [
+            "document_ids"
+          ]
+        },
+        {
+          "required": [
+            "published_from"
+          ]
+        },
+        {
+          "required": [
+            "published_to"
+          ]
+        }
+      ]
+    },
+    "locations": {
+      "tickers": "body",
+      "company": "body",
+      "document_ids": "body",
+      "document_types": "body",
+      "languages": "body",
+      "published_from": "body",
+      "published_to": "body",
+      "as_of": "body",
+      "report_period": "body",
+      "period_months": "body",
+      "query": "body",
+      "limit": "body",
+      "cursor": "body"
+    }
+  },
+  "get_corpus_document": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1024,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Document Id"
+        }
+      },
+      "required": [
+        "document_id"
+      ],
+      "additionalProperties": false
+    },
+    "locations": {
+      "document_id": "path"
+    }
+  },
+  "get_corpus_outline": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1024,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Document Id"
+        },
+        "offset": {
+          "type": "integer",
+          "maximum": 100000,
+          "minimum": 0,
+          "default": 0,
+          "title": "Offset"
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 100,
+          "minimum": 1,
+          "default": 10,
+          "title": "Limit"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version"
+        }
+      },
+      "required": [
+        "document_id"
+      ],
+      "additionalProperties": false
+    },
+    "locations": {
+      "document_id": "path",
+      "offset": "query",
+      "limit": "query",
+      "version": "query"
+    }
+  },
+  "read_corpus_document": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1024,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Document Id"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 100000000,
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 100000000,
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "End"
+        },
+        "unit_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[1-9]\\d{0,15}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit Id"
+        },
+        "section_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[1-9]\\d{0,15}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Section Id"
+        },
+        "max_chars": {
+          "type": "integer",
+          "maximum": 20000,
+          "minimum": 100,
+          "default": 8000,
+          "title": "Max Chars"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version"
+        }
+      },
+      "required": [
+        "document_id"
+      ],
+      "additionalProperties": false
+    },
+    "locations": {
+      "document_id": "path",
+      "start": "query",
+      "end": "query",
+      "unit_id": "query",
+      "section_id": "query",
+      "max_chars": "query",
+      "version": "query"
+    }
+  },
+  "search_corpus_tables": {
+    "input_schema": {
+      "properties": {
+        "tickers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 10,
+          "title": "Tickers"
+        },
+        "company": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 2
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Company"
+        },
+        "document_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "title": "Document Ids"
+        },
+        "document_types": {
+          "items": {
+            "type": "string",
+            "enum": [
+              "annual",
+              "interim",
+              "quarterly",
+              "current"
+            ]
+          },
+          "type": "array",
+          "maxItems": 4,
+          "title": "Document Types"
+        },
+        "languages": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 10,
+          "title": "Languages"
+        },
+        "published_from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Published From"
+        },
+        "published_to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Published To"
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "As Of"
+        },
+        "report_period": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^20\\d{2}(?:Q[1-4]|-\\d{2}-\\d{2})?$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Report Period"
+        },
+        "period_months": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "enum": [
+                3,
+                6,
+                9,
+                12
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Period Months"
+        },
+        "query": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000,
+              "minLength": 2
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Query"
+        },
+        "row": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 200,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Row"
+        },
+        "column": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 200,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Column"
+        },
+        "table_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[1-9]\\d{0,15}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Table Id"
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 10.0,
+          "minimum": 1.0,
+          "title": "Limit",
+          "default": 5
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "CorpusTablesInput",
+      "required": [],
+      "anyOf": [
+        {
+          "required": [
+            "query"
+          ]
+        },
+        {
+          "required": [
+            "row"
+          ]
+        }
+      ]
+    },
+    "locations": {
+      "tickers": "body",
+      "company": "body",
+      "document_ids": "body",
+      "document_types": "body",
+      "languages": "body",
+      "published_from": "body",
+      "published_to": "body",
+      "as_of": "body",
+      "report_period": "body",
+      "period_months": "body",
+      "query": "body",
+      "row": "body",
+      "column": "body",
+      "table_id": "body",
+      "limit": "body"
+    }
+  },
+  "get_corpus_table": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1024,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Document Id"
+        },
+        "table_id": {
+          "type": "string",
+          "pattern": "^[1-9]\\d{0,15}$",
+          "title": "Table Id"
+        },
+        "offset": {
+          "type": "integer",
+          "maximum": 100000,
+          "minimum": 0,
+          "default": 0,
+          "title": "Offset"
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 200,
+          "minimum": 1,
+          "default": 10,
+          "title": "Limit"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version"
+        }
+      },
+      "required": [
+        "document_id",
+        "table_id"
+      ],
+      "additionalProperties": false
+    },
+    "locations": {
+      "document_id": "path",
+      "table_id": "path",
+      "offset": "query",
+      "limit": "query",
+      "version": "query"
+    }
+  },
+  "resolve_corpus_citation": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "citation_id": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2048,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Citation Id"
+        }
+      },
+      "required": [
+        "citation_id"
+      ],
+      "additionalProperties": false
+    },
+    "locations": {
+      "citation_id": "path"
+    }
+  },
+  "verify_corpus_citations": {
+    "input_schema": {
+      "properties": {
+        "citations": {
+          "items": {
+            "properties": {
+              "citation_id": {
+                "type": "string",
+                "maxLength": 2048,
+                "minLength": 10,
+                "title": "Citation Id"
+              },
+              "quote": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 4000,
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Quote"
+              },
+              "claim": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2000,
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Claim"
+              }
+            },
+            "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "citation_id"
+            ],
+            "title": "CorpusCitationInput"
+          },
+          "type": "array",
+          "maxItems": 25,
+          "minItems": 1,
+          "title": "Citations"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "citations"
+      ],
+      "title": "CorpusVerifyInput"
+    },
+    "locations": {
+      "citations": "body"
+    }
+  },
+  "resolve_company": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ticker"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Name"
+        },
+        "entity_type": {
+          "const": "company",
+          "type": "string",
+          "default": "company",
+          "title": "Entity Type"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 2
+            }
+          }
+        },
+        {
+          "required": [
+            "ticker"
+          ],
+          "properties": {
+            "ticker": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "locations": {
+      "ticker": "query",
+      "name": "query",
+      "entity_type": "query"
+    }
+  },
+  "screen_events": {
+    "input_schema": {
+      "anyOf": [
+        {
+          "properties": {
+            "query": {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 2
+            }
+          },
+          "required": [
+            "query"
+          ]
+        },
+        {
+          "properties": {
+            "tickers": {
+              "type": "array",
+              "maxItems": 50,
+              "minItems": 1
+            }
+          },
+          "required": [
+            "tickers"
+          ]
+        }
+      ],
+      "properties": {
+        "query": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 2
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Query"
+        },
+        "tickers": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "maxLength": 15,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9.:\\-]+$"
+              },
+              "type": "array",
+              "maxItems": 50,
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tickers"
+        },
+        "catalyst_types": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              "type": "array",
+              "maxItems": 20,
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Catalyst Types"
+        },
+        "event_types": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              "type": "array",
+              "maxItems": 20,
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Event Types"
+        },
+        "certainties": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "rumored",
+                  "projected",
+                  "speculated"
+                ]
+              },
+              "type": "array",
+              "maxItems": 4,
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Certainties"
+        },
+        "sources": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              "type": "array",
+              "maxItems": 20,
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sources"
+        },
+        "risk_factors": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 1
+              },
+              "type": "array",
+              "maxItems": 20,
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Risk Factors"
+        },
+        "themes": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 1
+              },
+              "type": "array",
+              "maxItems": 20,
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Themes"
+        },
+        "sentiment": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "negative",
+                "neutral",
+                "positive",
+                "unknown"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sentiment"
+        },
+        "min_relevance": {
+          "anyOf": [
+            {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Min Relevance"
+        },
+        "min_similarity": {
+          "anyOf": [
+            {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": -1.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Min Similarity",
+          "description": "Cosine similarity threshold; requires query. Defaults to 0.7 in semantic mode."
+        },
+        "from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "From"
+        },
+        "to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "To"
+        },
+        "days": {
+          "type": "integer",
+          "maximum": 365.0,
+          "minimum": 1.0,
+          "title": "Days",
+          "default": 30
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 1.0,
+          "title": "Limit",
+          "default": 10
+        },
+        "include_graph": {
+          "type": "boolean",
+          "default": true,
+          "title": "Include Graph"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "ScreenIn",
+      "description": "Provide a valid query, a non-empty tickers list, or both.",
+      "required": []
+    },
+    "locations": {
+      "query": "body",
+      "tickers": "body",
+      "catalyst_types": "body",
+      "event_types": "body",
+      "certainties": "body",
+      "sources": "body",
+      "risk_factors": "body",
+      "themes": "body",
+      "sentiment": "body",
+      "min_relevance": "body",
+      "min_similarity": "body",
+      "from": "body",
+      "to": "body",
+      "days": "body",
+      "limit": "body",
+      "include_graph": "query"
+    }
+  },
+  "search_events": {
+    "input_schema": {
+      "properties": {
+        "query": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 2,
+          "title": "Query"
+        },
+        "days": {
+          "type": "integer",
+          "maximum": 365.0,
+          "minimum": 1.0,
+          "title": "Days",
+          "default": 30
+        },
+        "threshold": {
+          "type": "number",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Threshold",
+          "default": 0.7
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 50.0,
+          "minimum": 1.0,
+          "title": "Limit",
+          "default": 10
+        },
+        "include_graph": {
+          "type": "boolean",
+          "default": true,
+          "title": "Include Graph"
+        }
+      },
+      "type": "object",
+      "required": [
+        "query"
+      ],
+      "title": "SearchIn",
+      "additionalProperties": false
+    },
+    "locations": {
+      "query": "body",
+      "days": "body",
+      "threshold": "body",
+      "limit": "body",
+      "include_graph": "query"
+    }
+  },
+  "list_events": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9.:\\-]{1,15}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ticker"
+        },
+        "ticker_match": {
+          "enum": [
+            "primary",
+            "impacted"
+          ],
+          "type": "string",
+          "description": "Primary entity filtering, or explicit company impacts (requires ticker).",
+          "default": "primary",
+          "title": "Ticker Match"
+        },
+        "event_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Event Type"
+        },
+        "from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "From"
+        },
+        "to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "To"
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 500,
+          "minimum": 1,
+          "default": 10,
+          "title": "Limit"
+        },
+        "include_graph": {
+          "type": "boolean",
+          "description": "Add graph context; PostgreSQL results remain available on graph failure.",
+          "default": true,
+          "title": "Include Graph"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "locations": {
+      "ticker": "query",
+      "ticker_match": "query",
+      "event_type": "query",
+      "from": "query",
+      "to": "query",
+      "limit": "query",
+      "include_graph": "query"
+    }
+  },
+  "get_event": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "title": "Event Id"
+        },
+        "include_graph": {
+          "type": "boolean",
+          "default": true,
+          "title": "Include Graph"
+        }
+      },
+      "required": [
+        "event_id"
+      ],
+      "additionalProperties": false
+    },
+    "locations": {
+      "event_id": "path",
+      "include_graph": "query"
+    }
+  },
+  "get_event_evidence": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "title": "Event Id"
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 200,
+          "minimum": 1,
+          "default": 10,
+          "title": "Limit"
+        },
+        "offset": {
+          "type": "integer",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "default": 0,
+          "title": "Offset"
+        },
+        "include_graph": {
+          "type": "boolean",
+          "default": true,
+          "title": "Include Graph"
+        }
+      },
+      "required": [
+        "event_id"
+      ],
+      "additionalProperties": false
+    },
+    "locations": {
+      "event_id": "path",
+      "limit": "query",
+      "offset": "query",
+      "include_graph": "query"
+    }
+  },
+  "get_event_chain": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "title": "Event Id"
+        }
+      },
+      "required": [
+        "event_id"
+      ],
+      "additionalProperties": false
+    },
+    "locations": {
+      "event_id": "path"
+    }
+  },
+  "get_company": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 15,
+          "pattern": "^[A-Za-z0-9.:\\-]+$",
+          "title": "Ticker"
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 200,
+          "minimum": 1,
+          "description": "Number of top relationship groups to return; the company profile is always included.",
+          "default": 10,
+          "title": "Limit"
+        }
+      },
+      "required": [
+        "ticker"
+      ],
+      "additionalProperties": false
+    },
+    "locations": {
+      "ticker": "path",
+      "limit": "query"
+    }
+  },
+  "get_company_brief": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 15,
+          "pattern": "^[A-Za-z0-9.:\\-]+$",
+          "title": "Ticker"
+        },
+        "days": {
+          "type": "integer",
+          "maximum": 365,
+          "minimum": 1,
+          "description": "Lookback window in days for forces, catalysts, and risks.",
+          "default": 30,
+          "title": "Days"
+        },
+        "forces_limit": {
+          "type": "integer",
+          "maximum": 20,
+          "minimum": 1,
+          "description": "Maximum bullish and bearish forces to return.",
+          "default": 5,
+          "title": "Forces Limit"
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional timezone-aware timestamp for point-in-time replay.",
+          "title": "As Of"
+        },
+        "include_graph": {
+          "type": "boolean",
+          "description": "Include graph profile, risks, upcoming catalysts, and latest transcript.",
+          "default": true,
+          "title": "Include Graph"
+        },
+        "include_corpus": {
+          "type": "boolean",
+          "description": "Include cached indexed filing corpus availability when configured.",
+          "default": true,
+          "title": "Include Corpus"
+        }
+      },
+      "required": [
+        "ticker"
+      ],
+      "additionalProperties": false
+    },
+    "locations": {
+      "ticker": "path",
+      "days": "query",
+      "forces_limit": "query",
+      "as_of": "query",
+      "include_graph": "query",
+      "include_corpus": "query"
+    }
+  },
+  "compare_companies": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "tickers": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100,
+          "description": "Comma-separated list of 2 to 5 tickers (e.g. NVDA,AMD).",
+          "title": "Tickers"
+        },
+        "days": {
+          "type": "integer",
+          "maximum": 365,
+          "minimum": 1,
+          "description": "Lookback window in days.",
+          "default": 30,
+          "title": "Days"
+        },
+        "forces_limit": {
+          "type": "integer",
+          "maximum": 10,
+          "minimum": 1,
+          "description": "Maximum bullish and bearish forces per company.",
+          "default": 3,
+          "title": "Forces Limit"
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional timezone-aware timestamp for point-in-time replay.",
+          "title": "As Of"
+        },
+        "include_graph": {
+          "type": "boolean",
+          "description": "Include graph profile, risks, transcripts, and shared supplier/competitor overlap.",
+          "default": true,
+          "title": "Include Graph"
+        }
+      },
+      "required": [
+        "tickers"
+      ],
+      "additionalProperties": false
+    },
+    "locations": {
+      "tickers": "query",
+      "days": "query",
+      "forces_limit": "query",
+      "as_of": "query",
+      "include_graph": "query"
+    }
+  },
+  "get_watchlist_brief": {
+    "input_schema": {
+      "properties": {
+        "tickers": {
+          "items": {
+            "type": "string",
+            "maxLength": 15,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9.:\\-]+$"
+          },
+          "type": "array",
+          "maxItems": 25,
+          "minItems": 1,
+          "title": "Tickers",
+          "description": "Portfolio or watchlist tickers (1\u201325)."
+        },
+        "days": {
+          "type": "integer",
+          "maximum": 90.0,
+          "minimum": 1.0,
+          "title": "Days",
+          "description": "Lookback window in days.",
+          "default": 7
+        },
+        "forces_per_ticker": {
+          "type": "integer",
+          "maximum": 10.0,
+          "minimum": 1.0,
+          "title": "Forces Per Ticker",
+          "description": "Maximum top material events returned per ticker.",
+          "default": 3
+        },
+        "min_relevance": {
+          "type": "number",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Min Relevance",
+          "description": "Minimum company materiality threshold; tickers with no qualifying events are flagged nothing_material=true.",
+          "default": 0.4
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "As Of",
+          "description": "Optional timezone-aware timestamp for point-in-time replay."
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "tickers"
+      ],
+      "title": "WatchlistBriefIn"
+    },
+    "locations": {
+      "tickers": "body",
+      "days": "body",
+      "forces_per_ticker": "body",
+      "min_relevance": "body",
+      "as_of": "body"
+    }
+  },
+  "get_theme_radar": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "integer",
+          "maximum": 365,
+          "minimum": 1,
+          "description": "Lookback window in days.",
+          "default": 30,
+          "title": "Days"
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 50,
+          "minimum": 1,
+          "description": "Maximum themes to return overall and per divergence bucket.",
+          "default": 10,
+          "title": "Limit"
+        },
+        "sector": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 100
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional GICS sector name filter.",
+          "title": "Sector"
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional timezone-aware timestamp for point-in-time replay.",
+          "title": "As Of"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "locations": {
+      "days": "query",
+      "limit": "query",
+      "sector": "query",
+      "as_of": "query"
+    }
+  },
+  "get_company_relationships": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 15,
+          "pattern": "^[A-Za-z0-9.:\\-]+$",
+          "title": "Ticker"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "enum": [
+                "supplier",
+                "customer",
+                "competitor",
+                "partner",
+                "investor",
+                "investee",
+                "acquirer",
+                "acquired_company"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Role"
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 100,
+          "minimum": 1,
+          "default": 10,
+          "title": "Limit"
+        },
+        "offset": {
+          "type": "integer",
+          "maximum": 100000,
+          "minimum": 0,
+          "default": 0,
+          "title": "Offset"
+        },
+        "evidence_limit": {
+          "type": "integer",
+          "maximum": 10,
+          "minimum": 1,
+          "default": 3,
+          "title": "Evidence Limit"
+        }
+      },
+      "required": [
+        "ticker"
+      ],
+      "additionalProperties": false
+    },
+    "locations": {
+      "ticker": "path",
+      "role": "query",
+      "limit": "query",
+      "offset": "query",
+      "evidence_limit": "query"
+    }
+  },
+  "get_company_exposures": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 15,
+          "pattern": "^[A-Za-z0-9.:\\-]+$",
+          "title": "Ticker"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "risk",
+                "geography",
+                "commodity",
+                "macro",
+                "fx"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Kind"
+        },
+        "days": {
+          "type": "integer",
+          "maximum": 365,
+          "minimum": 1,
+          "default": 365,
+          "title": "Days"
+        },
+        "from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "From"
+        },
+        "to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "To"
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 50,
+          "minimum": 1,
+          "description": "Top groups per exposure category.",
+          "default": 10,
+          "title": "Limit"
+        },
+        "evidence_limit": {
+          "type": "integer",
+          "maximum": 10,
+          "minimum": 1,
+          "default": 3,
+          "title": "Evidence Limit"
+        }
+      },
+      "required": [
+        "ticker"
+      ],
+      "additionalProperties": false
+    },
+    "locations": {
+      "ticker": "path",
+      "kind": "query",
+      "days": "query",
+      "from": "query",
+      "to": "query",
+      "limit": "query",
+      "evidence_limit": "query"
+    }
+  },
+  "get_operating_updates": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 15,
+          "pattern": "^[A-Za-z0-9.:\\-]+$",
+          "title": "Ticker"
+        },
+        "category": {
+          "anyOf": [
+            {
+              "enum": [
+                "operational_kpi",
+                "strategic_signal"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Category"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source"
+        },
+        "from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "From"
+        },
+        "to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "To"
+        },
+        "days": {
+          "type": "integer",
+          "maximum": 365,
+          "minimum": 1,
+          "default": 365,
+          "title": "Days"
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 200,
+          "minimum": 1,
+          "default": 10,
+          "title": "Limit"
+        },
+        "offset": {
+          "type": "integer",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "default": 0,
+          "title": "Offset"
+        },
+        "include_graph": {
+          "type": "boolean",
+          "default": true,
+          "title": "Include Graph"
+        }
+      },
+      "required": [
+        "ticker"
+      ],
+      "additionalProperties": false
+    },
+    "locations": {
+      "ticker": "path",
+      "category": "query",
+      "source": "query",
+      "from": "query",
+      "to": "query",
+      "days": "query",
+      "limit": "query",
+      "offset": "query",
+      "include_graph": "query"
+    }
+  },
+  "get_company_filings": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 15,
+          "pattern": "^[A-Za-z0-9.:\\-]+$",
+          "title": "Ticker"
+        },
+        "filing_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Filing Id"
+        },
+        "form_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 30
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Form Type"
+        },
+        "from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "From"
+        },
+        "to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "To"
+        },
+        "days": {
+          "type": "integer",
+          "maximum": 365,
+          "minimum": 1,
+          "default": 365,
+          "title": "Days"
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 50,
+          "minimum": 1,
+          "default": 10,
+          "title": "Limit"
+        },
+        "offset": {
+          "type": "integer",
+          "maximum": 100000,
+          "minimum": 0,
+          "default": 0,
+          "title": "Offset"
+        },
+        "events_limit": {
+          "type": "integer",
+          "maximum": 20,
+          "minimum": 1,
+          "default": 3,
+          "title": "Events Limit"
+        },
+        "events_offset": {
+          "type": "integer",
+          "maximum": 100000,
+          "minimum": 0,
+          "default": 0,
+          "title": "Events Offset"
+        }
+      },
+      "required": [
+        "ticker"
+      ],
+      "additionalProperties": false
+    },
+    "locations": {
+      "ticker": "path",
+      "filing_id": "query",
+      "form_type": "query",
+      "from": "query",
+      "to": "query",
+      "days": "query",
+      "limit": "query",
+      "offset": "query",
+      "events_limit": "query",
+      "events_offset": "query"
+    }
+  },
+  "get_company_transcripts": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 15,
+          "pattern": "^[A-Za-z0-9.:\\-]+$",
+          "title": "Ticker"
+        },
+        "transcript_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Transcript Id"
+        },
+        "fiscal_year": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 2200,
+              "minimum": 1900
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fiscal Year"
+        },
+        "fiscal_quarter": {
+          "anyOf": [
+            {
+              "enum": [
+                "Q1",
+                "Q2",
+                "Q3",
+                "Q4"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fiscal Quarter"
+        },
+        "from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "From"
+        },
+        "to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "To"
+        },
+        "days": {
+          "type": "integer",
+          "maximum": 365,
+          "minimum": 1,
+          "default": 365,
+          "title": "Days"
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 50,
+          "minimum": 1,
+          "default": 10,
+          "title": "Limit"
+        },
+        "offset": {
+          "type": "integer",
+          "maximum": 100000,
+          "minimum": 0,
+          "default": 0,
+          "title": "Offset"
+        },
+        "events_limit": {
+          "type": "integer",
+          "maximum": 20,
+          "minimum": 1,
+          "default": 3,
+          "title": "Events Limit"
+        },
+        "events_offset": {
+          "type": "integer",
+          "maximum": 100000,
+          "minimum": 0,
+          "default": 0,
+          "title": "Events Offset"
+        },
+        "include_graph": {
+          "type": "boolean",
+          "default": true,
+          "title": "Include Graph"
+        }
+      },
+      "required": [
+        "ticker"
+      ],
+      "additionalProperties": false
+    },
+    "locations": {
+      "ticker": "path",
+      "transcript_id": "query",
+      "fiscal_year": "query",
+      "fiscal_quarter": "query",
+      "from": "query",
+      "to": "query",
+      "days": "query",
+      "limit": "query",
+      "offset": "query",
+      "events_limit": "query",
+      "events_offset": "query",
+      "include_graph": "query"
+    }
+  },
+  "analyze_scenario_impact": {
+    "input_schema": {
+      "properties": {
+        "query": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 2,
+          "title": "Query",
+          "description": "Theme, macro shock, or scenario to evaluate (e.g. 'copper shortage on grid and EV buildout')."
+        },
+        "days": {
+          "type": "integer",
+          "maximum": 365.0,
+          "minimum": 1.0,
+          "title": "Days",
+          "default": 90
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 50.0,
+          "minimum": 1.0,
+          "title": "Limit",
+          "description": "Maximum companies to return per bucket (winners, losers, mixed, ripple).",
+          "default": 10
+        },
+        "evidence_per_company": {
+          "type": "integer",
+          "maximum": 10.0,
+          "minimum": 1.0,
+          "title": "Evidence Per Company",
+          "default": 3
+        },
+        "min_similarity": {
+          "type": "number",
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Min Similarity",
+          "description": "Cosine similarity threshold for matching events.",
+          "default": 0.65
+        },
+        "min_relevance": {
+          "type": "number",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Min Relevance",
+          "description": "Minimum company materiality/relevance score to include.",
+          "default": 0.2
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "As Of",
+          "description": "Optional timezone-aware timestamp for point-in-time replay."
+        },
+        "include_ripple": {
+          "type": "boolean",
+          "title": "Include Ripple",
+          "description": "Include second-order connected companies via supply chain, competition, and partnerships.",
+          "default": true
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "query"
+      ],
+      "title": "ScenarioImpactIn"
+    },
+    "locations": {
+      "query": "body",
+      "days": "body",
+      "limit": "body",
+      "evidence_per_company": "body",
+      "min_similarity": "body",
+      "min_relevance": "body",
+      "as_of": "body",
+      "include_ripple": "body"
+    }
+  },
+  "screen_signals": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "community_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Community Id"
+        },
+        "min_sentiment_rank": {
+          "anyOf": [
+            {
+              "type": "number",
+              "maximum": 1,
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Min Sentiment Rank"
+        },
+        "min_momentum_rank": {
+          "anyOf": [
+            {
+              "type": "number",
+              "maximum": 1,
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Min Momentum Rank"
+        },
+        "min_attention_z": {
+          "anyOf": [
+            {
+              "type": "number",
+              "maximum": 50,
+              "minimum": -10
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Minimum news attention z-score (e.g. 2.0 for unusual news spikes).",
+          "title": "Min Attention Z"
+        },
+        "min_event_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Min Event Count"
+        },
+        "sort_by": {
+          "enum": [
+            "sentiment_rank",
+            "momentum_rank",
+            "attention_z",
+            "risk_rank",
+            "pagerank_score"
+          ],
+          "type": "string",
+          "description": "Metric used to rank matching companies.",
+          "default": "sentiment_rank",
+          "title": "Sort By"
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional YYYY-MM-DD date for historical cross-section replay.",
+          "title": "As Of"
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 500,
+          "minimum": 1,
+          "default": 10,
+          "title": "Limit"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "locations": {
+      "community_id": "query",
+      "min_sentiment_rank": "query",
+      "min_momentum_rank": "query",
+      "min_attention_z": "query",
+      "min_event_count": "query",
+      "sort_by": "query",
+      "as_of": "query",
+      "limit": "query"
+    }
+  },
+  "get_company_signals": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9.:\\-]{1,15}$",
+          "title": "Ticker"
+        },
+        "from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "From"
+        },
+        "to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "To"
+        }
+      },
+      "required": [
+        "ticker"
+      ],
+      "additionalProperties": false
+    },
+    "locations": {
+      "ticker": "path",
+      "from": "query",
+      "to": "query"
+    }
+  },
+  "get_company_pairs": {
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9.:\\-]{1,15}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ticker"
+        },
+        "pair_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(similarity|supply_chain)$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pair Type"
+        },
+        "min_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Min Score"
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional YYYY-MM-DD date for historical pair replay.",
+          "title": "As Of"
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 500,
+          "minimum": 1,
+          "default": 10,
+          "title": "Limit"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "locations": {
+      "ticker": "query",
+      "pair_type": "query",
+      "min_score": "query",
+      "as_of": "query",
+      "limit": "query"
+    }
+  },
+  "validate_claim": {
+    "input_schema": {
+      "properties": {
+        "claim": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 5,
+          "title": "Claim"
+        },
+        "tickers": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "maxLength": 15,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9.:\\-]+$"
+              },
+              "type": "array",
+              "maxItems": 6,
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tickers",
+          "description": "Optional retrieval hints; they do not establish entities asserted by the claim."
+        },
+        "days": {
+          "type": "integer",
+          "maximum": 365.0,
+          "minimum": 1.0,
+          "title": "Days",
+          "default": 365
+        },
+        "from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "From"
+        },
+        "to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "To"
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 10.0,
+          "minimum": 1.0,
+          "title": "Limit",
+          "description": "Maximum evidence items returned in each of supporting, conflicting and related.",
+          "default": 5
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "claim"
+      ],
+      "title": "ClaimIn"
+    },
+    "locations": {
+      "claim": "body",
+      "tickers": "body",
+      "days": "body",
+      "from": "body",
+      "to": "body",
+      "limit": "body"
+    }
+  },
+  "list_graph_templates": {
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "locations": {}
+  },
+  "run_graph_template": {
+    "input_schema": {
+      "properties": {
+        "template": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "params": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Params"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "GraphQuery",
+      "required": [
+        "template"
+      ]
+    },
+    "locations": {
+      "template": "body",
+      "params": "body"
+    }
+  },
+  "get_usage": {
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "locations": {}
+  },
+  "get_api_health": {
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "locations": {}
+  }
+}

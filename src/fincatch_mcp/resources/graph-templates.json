@@ -1,0 +1,1158 @@
+{
+  "data": [
+    {
+      "name": "list_companies",
+      "description": "List covered companies in the graph.",
+      "params": {
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "company_events",
+      "description": "Recent events impacting a company with polarity.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "days": {
+          "type": "int",
+          "default": 365
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "event_chain",
+      "description": "Follow an event's story chain via FOLLOWED_BY relationships.",
+      "params": {
+        "event_id": {
+          "type": "str",
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "event_entities",
+      "description": "All entities linked to an event (companies, industries, macro, risks, etc.).",
+      "params": {
+        "event_id": {
+          "type": "str",
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "risk_exposure",
+      "description": "Risk factor exposure for a company based on event signals.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "days": {
+          "type": "int",
+          "default": 90
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 20
+        }
+      }
+    },
+    {
+      "name": "guidance_tracking",
+      "description": "Guidance vs actuals for a company.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "industry_companies",
+      "description": "Companies in an industry at any GICS level (sector/industry_group/industry/sub_industry), ranked by recent event volume.",
+      "params": {
+        "industry": {
+          "type": "str",
+          "required": true
+        },
+        "days": {
+          "type": "int",
+          "default": 30
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "industry_events",
+      "description": "Recent events impacting an industry at any GICS level (sector/industry_group/industry/sub_industry) \u2014 directly via IMPACTS_INDUSTRY or via affected companies.",
+      "params": {
+        "industry": {
+          "type": "str",
+          "required": true
+        },
+        "days": {
+          "type": "int",
+          "default": 30
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "supply_chain",
+      "description": "Supply chain relationships for a company (upstream and downstream).",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "analyst_ratings",
+      "description": "Analyst ratings and target changes for a company, including attribution, source event and intraday times when available.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "days": {
+          "type": "int",
+          "default": 365
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 20
+        }
+      }
+    },
+    {
+      "name": "company_peers",
+      "description": "Peer companies via industry classification and competition relationships.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "upcoming_catalysts",
+      "description": "Forward-looking events (projected/rumored) for a company.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "days": {
+          "type": "int",
+          "default": 90
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 20
+        }
+      }
+    },
+    {
+      "name": "event_ripple",
+      "description": "Find companies connected to directly-impacted companies via supply chain, industry, or shared risk factors.",
+      "params": {
+        "event_id": {
+          "type": "str",
+          "required": true
+        },
+        "limit": {
+          "type": "int",
+          "default": 20
+        }
+      }
+    },
+    {
+      "name": "event_screen",
+      "description": "Screen for companies by event type, polarity, and recency. Useful for finding investment opportunities.",
+      "params": {
+        "days": {
+          "type": "int",
+          "default": 30
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "event_type": {
+          "type": "str",
+          "default": ""
+        },
+        "min_polarity": {
+          "type": "float",
+          "default": 0
+        },
+        "min_events": {
+          "type": "int",
+          "default": 1
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "company_management",
+      "description": "Current executives and recent departures for a company.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "person_history",
+      "description": "Career history and recent event mentions for a person.",
+      "params": {
+        "name": {
+          "type": "str",
+          "required": true
+        },
+        "days": {
+          "type": "int",
+          "default": 90
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 10
+        }
+      }
+    },
+    {
+      "name": "sentiment_trend",
+      "description": "Weekly sentiment trend for a company: event count, avg polarity, avg relevance bucketed by week.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "days": {
+          "type": "int",
+          "default": 90
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        }
+      }
+    },
+    {
+      "name": "macro_exposure",
+      "description": "Rank companies by event mentions of a macro topic, commodity, or FX pair. A mention alone does not establish financial exposure.",
+      "params": {
+        "entity_name": {
+          "type": "str",
+          "required": true
+        },
+        "days": {
+          "type": "int",
+          "default": 90
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 30
+        }
+      }
+    },
+    {
+      "name": "risk_factor_companies",
+      "description": "Find companies exposed to a specific risk factor (reverse of risk_exposure).",
+      "params": {
+        "risk_name": {
+          "type": "str",
+          "required": true
+        },
+        "days": {
+          "type": "int",
+          "default": 90
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 30
+        }
+      }
+    },
+    {
+      "name": "companies_by_location",
+      "description": "Companies headquartered in a country or location.",
+      "params": {
+        "location": {
+          "type": "str",
+          "required": true
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "events_by_location",
+      "description": "Recent events at a location or impacting a country.",
+      "params": {
+        "location": {
+          "type": "str",
+          "required": true
+        },
+        "days": {
+          "type": "int",
+          "default": 90
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "company_relationships",
+      "description": "Strategic relationships for a company: investments, acquisitions, partnerships (beyond supply chain). limit caps each relationship list.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "limit": {
+          "type": "int",
+          "default": 20
+        }
+      }
+    },
+    {
+      "name": "risks_for_company",
+      "description": "Risk factors a company is exposed to (with category/subcategory), derived from events that impact the company and signal a risk.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "days": {
+          "type": "int",
+          "default": 90
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "company_filings",
+      "description": "Recent SEC filings (8-K, 10-K, 10-Q, S-1, etc.) for a company. Filing nodes are identity-only \u2014 form-type / section / item live on the linked Event nodes (use filing_events to filter by form_type).",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "limit": {
+          "type": "int",
+          "default": 20
+        }
+      }
+    },
+    {
+      "name": "company_transcripts",
+      "description": "Earnings-call transcripts for a company, with tone / confidence / theme summaries from the call.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "limit": {
+          "type": "int",
+          "default": 20
+        }
+      }
+    },
+    {
+      "name": "entity_events",
+      "description": "Events mentioning a specific commodity, crypto, Fx pair, or macro indicator.",
+      "params": {
+        "entity_name": {
+          "type": "str",
+          "required": true
+        },
+        "days": {
+          "type": "int",
+          "default": 90
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "earnings_report",
+      "description": "Earnings / guidance events with the financial report they reference and any guidance issued. Filters by catalyst_type \u2208 {'earnings','guidance'} on company_catalyst events. Guidance data lives on the GUIDES relationship to FinancialReport.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "days": {
+          "type": "int",
+          "default": 365
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 20
+        }
+      }
+    },
+    {
+      "name": "event_documents",
+      "description": "Articles, transcripts, and filings that mention a specific event. Articles are identity-only in the graph \u2014 `name` carries the headline; full text and the article's published_at live in PG `documents`. Transcripts and Filings carry their own dates on the node.",
+      "params": {
+        "event_id": {
+          "type": "str",
+          "required": true
+        },
+        "limit": {
+          "type": "int",
+          "default": 20
+        }
+      }
+    },
+    {
+      "name": "entity_announcements",
+      "description": "Events created by an entity (company announcements, person statements).",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "default": ""
+        },
+        "person_name": {
+          "type": "str",
+          "default": ""
+        },
+        "days": {
+          "type": "int",
+          "default": 365
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 30
+        }
+      }
+    },
+    {
+      "name": "org_impact",
+      "description": "Events that impacted an organization (regulator, NGO, etc.) \u2014 geopolitical/regulatory queries.",
+      "params": {
+        "org_name": {
+          "type": "str",
+          "required": true
+        },
+        "days": {
+          "type": "int",
+          "default": 365
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 30
+        }
+      }
+    },
+    {
+      "name": "event_guidance",
+      "description": "Guidance issued at an event. Guidance lives on the GUIDES edge to the FinancialReport it guides.",
+      "params": {
+        "event_id": {
+          "type": "str",
+          "required": true
+        },
+        "limit": {
+          "type": "int",
+          "default": 20
+        }
+      }
+    },
+    {
+      "name": "company_products",
+      "description": "Reported company offerings (including commodities and tokens). Rows with source_ref link to a supported offer. Legacy associations without a source need verification.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "company_product_inputs",
+      "description": "Documented internal use and integrations of existing named products, with source evidence.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "company_segments",
+      "description": "Product/business segments a company reports, with the most recent segment revenue and share of total (FILED\u2192FOR_SEGMENT). Segment edge carries revenue + percent only; deeper P&L metrics live in PG.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "limit": {
+          "type": "int",
+          "default": 20
+        }
+      }
+    },
+    {
+      "name": "theme_transcripts",
+      "description": "Recent earnings-call transcripts that discuss a specific theme (e.g. 'AI Demand', 'Margin Pressure'). Returns ordered by intensity descending then recency. Use this to see which companies are talking about a given theme right now.",
+      "params": {
+        "theme": {
+          "type": "str",
+          "required": true
+        },
+        "days": {
+          "type": "int",
+          "default": 180
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "company_themes",
+      "description": "Themes a company's management has been discussing across recent earnings calls. Returns themes weighted by intensity. Use this to characterize what's on management's mind for one ticker.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "days": {
+          "type": "int",
+          "default": 365
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 20
+        }
+      }
+    },
+    {
+      "name": "theme_companies",
+      "description": "Companies whose management has been discussing a theme most actively. Aggregates DISCUSSES_THEME edges across each company's transcripts in the window, weighted by intensity. Use this to find who is most exposed/aligned to a theme.",
+      "params": {
+        "theme": {
+          "type": "str",
+          "required": true
+        },
+        "days": {
+          "type": "int",
+          "default": 180
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 30
+        }
+      }
+    },
+    {
+      "name": "top_themes",
+      "description": "Top themes by intensity-weighted mention count across recent earnings calls. Use this to spot what's rotating in/out of management commentary across the market or filtered to a sector.",
+      "params": {
+        "days": {
+          "type": "int",
+          "default": 90
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 30
+        }
+      }
+    },
+    {
+      "name": "theme_events",
+      "description": "Events linked to a theme via RELATES_TO_THEME. `source_scope` filters by event provenance: 'disclosure' (Filing+Transcript \u2014 what management is filing/saying), 'news' (Article \u2014 what the press is writing), or 'all'. Ordered by intensity DESC, recency DESC. Use to see which events drive a theme and from which surface they originate.",
+      "params": {
+        "theme": {
+          "type": "str",
+          "required": true
+        },
+        "source_scope": {
+          "type": "str",
+          "default": "all"
+        },
+        "days": {
+          "type": "int",
+          "default": 180
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "top_event_themes",
+      "description": "Top themes from events (RELATES_TO_THEME) by intensity-weighted event count. `source_scope` splits 'disclosure' (Filing+Transcript) vs 'news' (Article) vs 'all'. Use to compare what's hot in management disclosures vs in the press. Mirror of `top_themes` but on event-side edges instead of transcript-level DISCUSSES_THEME.",
+      "params": {
+        "source_scope": {
+          "type": "str",
+          "default": "all"
+        },
+        "days": {
+          "type": "int",
+          "default": 90
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 30
+        }
+      }
+    },
+    {
+      "name": "company_event_themes",
+      "description": "Themes from events IMPACTING a company (IMPACTS_COMPANY \u2192 RELATES_TO_THEME). `source_scope` filters by event provenance: 'disclosure' (Filing+Transcript), 'news' (Article), or 'all'. Complements `company_themes`, which runs on the ticker's own DISCUSSES_THEME edges from its own earnings calls. Use this to see what themes the world is attaching to a company through events impacting it.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "source_scope": {
+          "type": "str",
+          "default": "all"
+        },
+        "days": {
+          "type": "int",
+          "default": 180
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 20
+        }
+      }
+    },
+    {
+      "name": "institutional_flows",
+      "description": "Large institutional trades (13F, block trades) impacting a company, filtered by direction (long/short) or trade_type. Uses Event.trade_direction / Event.trade_type, populated only for event_type='large_trade_positioning'.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "trade_direction": {
+          "type": "str",
+          "default": ""
+        },
+        "trade_type": {
+          "type": "str",
+          "default": ""
+        },
+        "days": {
+          "type": "int",
+          "default": 180
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "policy_exposure",
+      "description": "Geopolitical/policy events impacting a company, optionally filtered by policy_type. Closed vocab: tariff | sanction | export_control | treaty | election | military | regulation | industrial_policy | nationalization. Uses Event.policy_type, populated only for event_type='geopolitics_policy'.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "policy_type": {
+          "type": "str",
+          "default": ""
+        },
+        "days": {
+          "type": "int",
+          "default": 180
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "strategic_moves",
+      "description": "Strategic intent disclosed by management (market_entry/exit, product_pivot, capex_shift, pricing_change, capacity_expansion, geographic_expansion, cost_restructuring). Uses Event.signal_type, populated only for catalyst_type='strategic_signal' (transcripts/filings).",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "signal_type": {
+          "type": "str",
+          "default": ""
+        },
+        "days": {
+          "type": "int",
+          "default": 365
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "kpi_trend",
+      "description": "Operating KPI disclosures from earnings calls / filings (backlog, bookings, ASP, churn, NRR, DAU, subscriber_count, GMV, ARPU, etc.) with direction (improving/declining/stable/mixed). Uses Event.kpi_name and Event.kpi_direction, populated only for catalyst_type='operational_kpi'.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "kpi_name": {
+          "type": "str",
+          "default": ""
+        },
+        "kpi_direction": {
+          "type": "str",
+          "default": ""
+        },
+        "days": {
+          "type": "int",
+          "default": 365
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "recurring_vs_oneoff",
+      "description": "Split a company's recent events into recurring (quarterly earnings, periodic disclosures) vs one-off (M&A, CEO change, product launches). Uses Event.recurrence.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "days": {
+          "type": "int",
+          "default": 180
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "sample": {
+          "type": "int",
+          "default": 10
+        }
+      }
+    },
+    {
+      "name": "filing_events",
+      "description": "Events extracted from a company's SEC filings, with filing-section provenance. Filter by filing_section (e.g. 'Item 1A', 'Item 7') or filing_item \u2014 useful to distinguish boilerplate risk disclosures (Item 1A) from forward-looking commentary (Item 7 MD&A). Form type (10-K / 10-Q / 8-K) is encoded in Filing.id and Filing.name; not a separate property.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "filing_section": {
+          "type": "str",
+          "default": ""
+        },
+        "filing_item": {
+          "type": "str",
+          "default": ""
+        },
+        "days": {
+          "type": "int",
+          "default": 365
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "forward_pl_signals",
+      "description": "Forward-looking events flagged by their expected P&L direction: 'revenue' (lifts top line), 'cost' (hits margins), or 'both'. Excludes purely factual/historical events. Uses Event.revenue_or_cost.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "revenue_or_cost": {
+          "type": "str",
+          "default": ""
+        },
+        "days": {
+          "type": "int",
+          "default": 180
+        },
+        "from_date": {
+          "type": "str",
+          "default": ""
+        },
+        "to_date": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "structural_geo_exposure",
+      "description": "Where a company OPERATES_IN / MANUFACTURED_IN / REVENUE_FROM / SOURCED_FROM, aggregated per-pair. These are durable per-(company, place) edges with event_ids[] / contexts[] accumulating observations \u2014 distinct from per-event SUPPLIES/COMPETES_WITH. Use the `rel_type` param to filter to one fact type; leave empty for all four. Public companies only (PrivateCompany has no ticker).",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "rel_type": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "country_macro_indicators",
+      "description": "Macro indicators tracked for a country / region / continent via HAS_MACRO. Resolves the geography by name or ISO-2 code and returns the macro series names attached to it (e.g. 'CPI - US', 'Interest Rate - JP').",
+      "params": {
+        "location": {
+          "type": "str",
+          "required": true
+        },
+        "limit": {
+          "type": "int",
+          "default": 50
+        }
+      }
+    },
+    {
+      "name": "company_business_roles",
+      "description": "Direct filing disclosures about a company's product, business role, country and counterparty. Country describes the actor's activity only. Returns exact Corpus citations. Optional as_of ISO timestamp limits currently supported evidence by KG knowledge time.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "as_of": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 20
+        }
+      }
+    },
+    {
+      "name": "company_debt_exposures",
+      "description": "Disclosed borrowing terms with evidence. A terms_only row describes an agreement without establishing an outstanding balance. Amount can describe the instrument size. Nulls mean unknown. An empty series ID means no exact series match. Optional as_of is an ISO knowledge timestamp.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "as_of": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 20
+        }
+      }
+    },
+    {
+      "name": "company_event_context",
+      "description": "Pair cited overnight SOFR borrowing disclosures with releases of the exact benchmark, including releases without a company mention. Relevance is inferred. No impact estimate. Current support only. Optional as_of is an ISO knowledge timestamp. Window capped at 366 days.",
+      "params": {
+        "ticker": {
+          "type": "str",
+          "required": true
+        },
+        "as_of": {
+          "type": "str",
+          "default": ""
+        },
+        "limit": {
+          "type": "int",
+          "default": 20
+        },
+        "days": {
+          "type": "int",
+          "default": 30
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fincatch-mcp"
+version = "0.1.0"
+description = "FinCatch point-in-time financial research and filing verification tools for MCP-compatible agents"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+keywords = ["mcp", "finance", "research", "knowledge-graph", "filings", "citations", "agents"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = ["mcp==2.3.0", "httpx==0.28.1", "httpx2>=2.10.0", "jsonschema[format]==4.26.0"]
+
+[project.urls]
+Homepage = "https://www.fincatch.io/api"
+Documentation = "https://console.fincatch.io/docs"
+Repository = "https://github.com/FinCatch/fincatch-mcp"
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "pytest-asyncio>=1,<2"]
+
+[project.scripts]
+fincatch-mcp = "fincatch_mcp.server:main"
+fincatch-mcp-client = "fincatch_mcp.client:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fincatch_mcp = ["resources/*.json", "resources/*.md"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
