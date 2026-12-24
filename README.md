@@ -11,6 +11,9 @@
 </p>
 
 <p align="center">
+  <a href="https://glama.ai/mcp/servers/FinCatch/fincatch-mcp">
+    <img src="https://glama.ai/mcp/servers/FinCatch/fincatch-mcp/badges/score.svg" alt="FinCatch/fincatch-mcp MCP server on Glama" />
+  </a>
   <a href="https://glama.ai/mcp/connectors/io.fincatch.api/fin-catch-mcp-server">
     <img src="https://glama.ai/mcp/connectors/io.fincatch.api/fin-catch-mcp-server/badges/score.svg" alt="FinCatch MCP connector on Glama" />
   </a>
@@ -30,7 +33,7 @@
 
 ## Try Online on Glama
 
-Visit our listing on [Glama](https://glama.ai/mcp/connectors/io.fincatch.api/fin-catch-mcp-server) (also discoverable via the [Glama MCP directory](https://glama.ai/mcp/servers)) to try FinCatch before installing:
+Visit our listings on [Glama MCP Servers (`FinCatch/fincatch-mcp`)](https://glama.ai/mcp/servers/FinCatch/fincatch-mcp) and [Glama Connectors (`io.fincatch.api/fin-catch-mcp-server`)](https://glama.ai/mcp/connectors/io.fincatch.api/fin-catch-mcp-server) to try FinCatch before installing:
 
 - **Browse tools & quality score:** inspect the full tool definitions, parameter schemas, and live quality rating.
 - **Test online with [MCP Inspector](https://glama.ai/mcp/inspector):** run interactive requests directly in your browser against `https://api.fincatch.io/mcp`.
