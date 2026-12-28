@@ -34,7 +34,8 @@
           },
           "type": "array",
           "maxItems": 10,
-          "title": "Tickers"
+          "title": "Tickers",
+          "description": "List of up to 10 market-qualified tickers (array, not singular 'ticker'), e.g. [\"NVDA\"] or [\"0700.HK\"]."
         },
         "company": {
           "anyOf": [
@@ -47,7 +48,8 @@
               "type": "null"
             }
           ],
-          "title": "Company"
+          "title": "Company",
+          "description": "Optional company name when ticker is unknown (2-120 chars), e.g. \"NVIDIA Corporation\"."
         },
         "document_ids": {
           "items": {
@@ -55,7 +57,8 @@
           },
           "type": "array",
           "maxItems": 20,
-          "title": "Document Ids"
+          "title": "Document Ids",
+          "description": "Optional list of up to 20 opaque document IDs (\"d_...\") returned by prior corpus search or document discovery."
         },
         "document_types": {
           "items": {
@@ -69,7 +72,8 @@
           },
           "type": "array",
           "maxItems": 4,
-          "title": "Document Types"
+          "title": "Document Types",
+          "description": "Optional filing categories: \"annual\" (10-K/20-F), \"quarterly\" (10-Q), \"interim\" (H1/interim reports), or \"current\" (8-K/6-K/exhibits)."
         },
         "languages": {
           "items": {
@@ -77,7 +81,8 @@
           },
           "type": "array",
           "maxItems": 10,
-          "title": "Languages"
+          "title": "Languages",
+          "description": "Optional list of BCP 47 language codes (up to 10), e.g. [\"en\"]."
         },
         "published_from": {
           "anyOf": [
@@ -89,7 +94,8 @@
               "type": "null"
             }
           ],
-          "title": "Published From"
+          "title": "Published From",
+          "description": "Inclusive publication start timestamp in RFC 3339 UTC/offset format (must include timezone, not bare YYYY-MM-DD), e.g. \"2026-01-01T00:00:00Z\"."
         },
         "published_to": {
           "anyOf": [
@@ -101,7 +107,8 @@
               "type": "null"
             }
           ],
-          "title": "Published To"
+          "title": "Published To",
+          "description": "Exclusive publication end timestamp in RFC 3339 UTC/offset format (must include timezone, not bare YYYY-MM-DD), e.g. \"2026-12-26T00:00:00Z\"."
         },
         "as_of": {
           "anyOf": [
@@ -113,7 +120,8 @@
               "type": "null"
             }
           ],
-          "title": "As Of"
+          "title": "As Of",
+          "description": "Point-in-time ceiling in RFC 3339 UTC/offset format (must include timezone, not bare YYYY-MM-DD), e.g. \"2026-12-26T12:00:00Z\"."
         },
         "report_period": {
           "anyOf": [
@@ -125,7 +133,8 @@
               "type": "null"
             }
           ],
-          "title": "Report Period"
+          "title": "Report Period",
+          "description": "Reporting period matching ^20\\d{2}(?:Q[1-4]|-\\d{2}-\\d{2})?$ — e.g. \"2026\", \"2026Q3\", or \"2026-09-30\" (do NOT use \"FY2026Q3\" or \"2026-Q3\")."
         },
         "period_months": {
           "anyOf": [
@@ -142,7 +151,8 @@
               "type": "null"
             }
           ],
-          "title": "Period Months"
+          "title": "Period Months",
+          "description": "Optional reporting duration in months: 3 (quarter), 6 (half-year), 9 (nine months), or 12 (full year)."
         },
         "query": {
           "anyOf": [
@@ -155,7 +165,8 @@
               "type": "null"
             }
           ],
-          "title": "Query"
+          "title": "Query",
+          "description": "Natural-language search question (2-2000 chars). Mutually exclusive with exact_phrase — supply either query OR exact_phrase, never both."
         },
         "exact_phrase": {
           "anyOf": [
@@ -168,7 +179,8 @@
               "type": "null"
             }
           ],
-          "title": "Exact Phrase"
+          "title": "Exact Phrase",
+          "description": "Literal phrase to match verbatim (2-200 chars). Mutually exclusive with query — supply either exact_phrase OR query, never both."
         },
         "mode": {
           "type": "string",
@@ -178,19 +190,22 @@
             "semantic"
           ],
           "title": "Mode",
-          "default": "hybrid"
+          "default": "hybrid",
+          "description": "Retrieval mode: \"hybrid\" (default, lexical + semantic), \"lexical\" (fastest keyword search), or \"semantic\" (vector only)."
         },
         "limit": {
           "type": "integer",
           "maximum": 20.0,
           "minimum": 1.0,
           "title": "Limit",
-          "default": 8
+          "default": 8,
+          "description": "Maximum passages to return (1-20, default 8)."
         },
         "include_context": {
           "type": "boolean",
           "title": "Include Context",
-          "default": false
+          "default": false,
+          "description": "Whether to attach surrounding section/table metadata to each passage (default false)."
         }
       },
       "additionalProperties": false,
