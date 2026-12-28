@@ -1,0 +1,122 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[test]"
+
+      - name: Verify version and manifest consistency
+        run: |
+          python - <<'PY'
+          import ast
+          import json
+          import tomllib
+          from pathlib import Path
+
+          pyproject = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+          pyproject_ver = pyproject["project"]["version"]
+
+          init_tree = ast.parse(Path("src/fincatch_mcp/__init__.py").read_text(encoding="utf-8"))
+          init_ver = None
+          for node in init_tree.body:
+              if isinstance(node, ast.Assign):
+                  for target in node.targets:
+                      if isinstance(target, ast.Name) and target.id == "__version__":
+                          init_ver = ast.literal_eval(node.value)
+
+          server_manifest = json.loads(Path("server.json").read_text(encoding="utf-8"))
+          server_ver = server_manifest["version"]
+          pkg_ver = server_manifest["packages"][0]["version"]
+
+          glama_manifest = json.loads(Path("glama.json").read_text(encoding="utf-8"))
+          assert isinstance(glama_manifest, dict), "glama.json must be a JSON object"
+
+          versions = {
+              "pyproject.toml": pyproject_ver,
+              "src/fincatch_mcp/__init__.py": init_ver,
+              "server.json (version)": server_ver,
+              "server.json (packages[0].version)": pkg_ver,
+          }
+          if len(set(versions.values())) != 1 or not pyproject_ver:
+              raise SystemExit(f"Version mismatch detected: {versions}")
+          print(f"All versions in sync: {pyproject_ver}")
+          PY
+
+      - name: Run unit tests
+        run: pytest -v
+
+      - name: Check CLI entrypoints (offline)
+        run: |
+          fincatch-mcp --version
+          fincatch-mcp-client check
+
+  build-dist:
+    name: Build package
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Build and verify sdist and wheel
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build
+          twine check dist/*
+
+  docker:
+    name: Docker build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build container image
+        run: docker build -t fincatch-mcp:ci .
+
+      - name: Smoke test container image (offline)
+        run: |
+          docker run --rm fincatch-mcp:ci --version
+          docker run --rm --entrypoint fincatch-mcp-client fincatch-mcp:ci check

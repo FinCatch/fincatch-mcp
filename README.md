@@ -20,6 +20,9 @@
   <a href="https://pypi.org/project/fincatch-mcp/">
     <img src="https://img.shields.io/pypi/v/fincatch-mcp" alt="PyPI version" />
   </a>
+  <a href="https://github.com/FinCatch/fincatch-mcp/actions/workflows/ci.yml">
+    <img src="https://github.com/FinCatch/fincatch-mcp/actions/workflows/ci.yml/badge.svg" alt="CI status" />
+  </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" />
   </a>

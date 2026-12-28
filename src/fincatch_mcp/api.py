@@ -11,6 +11,7 @@ from urllib.parse import quote
 import httpx
 from jsonschema import Draft202012Validator, FormatChecker
 
+from . import __version__
 from .catalog import BY_NAME, contracts
 
 API_ORIGIN = os.environ.get("FINCATCH_API_URL", "https://api.fincatch.io").rstrip("/")
@@ -122,7 +123,7 @@ class FinCatchAPI:
     async def call(self, name: str, arguments: dict) -> tuple[dict, dict]:
         spec, path, query, body = self.prepare(name, arguments)
         key = "" if spec.public else self._key_provider()
-        headers = {"Accept": "application/json", "User-Agent": "FinCatch-MCP/0.1.0"}
+        headers = {"Accept": "application/json", "User-Agent": f"FinCatch-MCP/{__version__}"}
         if key:
             headers["X-API-Key"] = key
         try:
