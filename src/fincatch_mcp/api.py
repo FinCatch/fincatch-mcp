@@ -19,6 +19,42 @@ MAX_RESPONSE_BYTES = 2_000_000
 TIMEOUT_SECONDS = 100
 TRUST_ENV = os.environ.get("FINCATCH_TRUST_ENV", "").lower() in {"1", "true", "yes"}
 
+_CORPUS_FILTER_TOOLS = frozenset({"search_corpus", "search_corpus_documents", "search_corpus_tables"})
+_DATE_ONLY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_REPORT_PERIOD_ALIAS_RE = re.compile(r"^(?:FY)?(20\d{2})(?:[- ]?(Q[1-4]))?$", re.IGNORECASE)
+_DOC_TYPE_ALIASES = {
+    "10-k": "annual", "10k": "annual", "10-k/a": "annual", "20-f": "annual", "20f": "annual", "40-f": "annual", "40f": "annual", "annual_report": "annual",
+    "10-q": "quarterly", "10q": "quarterly", "10-q/a": "quarterly", "quarterly_report": "quarterly",
+    "interim_report": "interim", "h1": "interim",
+    "8-k": "current", "8k": "current", "8-k/a": "current", "6-k": "current", "6k": "current", "exhibit": "current",
+}
+
+
+def _normalize_corpus_arguments(name: str, arguments: dict) -> dict:
+    """Normalize common model-friendly date/form/period aliases for corpus filter tools."""
+    if name not in _CORPUS_FILTER_TOOLS:
+        return arguments
+    out = dict(arguments)
+    for field in ("published_from", "published_to", "as_of"):
+        val = out.get(field)
+        if isinstance(val, str):
+            text = val.strip()
+            if _DATE_ONLY_RE.fullmatch(text):
+                out[field] = text + ("T23:59:59Z" if field == "as_of" else "T00:00:00Z")
+    dtypes = out.get("document_types")
+    if isinstance(dtypes, list):
+        out["document_types"] = [
+            _DOC_TYPE_ALIASES.get(v.strip().lower(), v.strip().lower()) if isinstance(v, str) else v
+            for v in dtypes
+        ]
+    rp = out.get("report_period")
+    if isinstance(rp, str):
+        m = _REPORT_PERIOD_ALIAS_RE.fullmatch(rp.strip())
+        if m:
+            year, quarter = m.group(1), m.group(2)
+            out["report_period"] = f"{year}{quarter.upper()}" if quarter else year
+    return out
+
 
 class ToolFailure(Exception):
     def __init__(self, code: str, message: str, **details):
@@ -73,15 +109,22 @@ class FinCatchAPI:
         contract = self._contracts[name]
         if not isinstance(arguments, dict):
             raise ToolFailure("invalid_arguments", "Arguments must be a JSON object matching this tool's input schema.")
+        arguments = _normalize_corpus_arguments(name, arguments)
         first_err = next(self._validators[name].iter_errors(arguments), None)
         if first_err is not None:
             # Never echo user-supplied values (which could contain secrets); report only schema path and constraint.
             field_path = ".".join(str(p) for p in first_err.path) if first_err.path else "arguments"
+            props = contract["input_schema"].get("properties") or {}
             if first_err.validator == "required":
                 required_fields = [k for k in (first_err.validator_value or []) if isinstance(k, str) and k not in arguments]
                 hint = f"Missing required field(s): {', '.join(required_fields[:5])}." if required_fields else "Missing required field."
             elif first_err.validator == "additionalProperties":
-                hint = "Unexpected argument key(s) not allowed by this tool's schema."
+                if "ticker" in arguments and "tickers" in props:
+                    hint = 'Use "tickers" (array, e.g. ["NVDA"]) instead of singular "ticker".'
+                else:
+                    hint = "Unexpected argument key(s) not allowed by this tool's schema."
+            elif first_err.validator == "oneOf" and name == "search_corpus":
+                hint = "Supply either 'query' or 'exact_phrase', but not both."
             elif first_err.validator == "enum" and isinstance(first_err.validator_value, list):
                 allowed = ", ".join(str(v) for v in first_err.validator_value[:10])
                 hint = f"Field '{field_path}' must be one of: {allowed}."
