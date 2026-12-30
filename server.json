@@ -13,6 +13,10 @@
     {
       "type": "streamable-http",
       "url": "https://api.fincatch.io/mcp/core"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://api.fincatch.io/mcp/demo"
     }
   ],
   "packages": [

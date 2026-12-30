@@ -9,7 +9,7 @@ Use this skill whenever checking a financial claim, earnings quote, supply-chain
 
 ## Workflow
 
-1. **Check availability** with `get_api_health` (quota-free) and `get_corpus_coverage(ticker=...)` (quota-free) before concluding data is absent.
+1. **Check availability** with `get_api_health` (quota-free) and — on full `/mcp` — `get_corpus_coverage(ticker=...)` (quota-free) before concluding data is absent. On `/mcp/core`, check `corpus_coverage` via `get_company_brief(ticker=...)` or proceed directly to `search_corpus` / `search_corpus_tables`.
 2. **Search authoritative filings first**:
    - Text assertions: `search_corpus(query=..., tickers=[...])`
    - Numeric/table assertions: `search_corpus_tables(query=..., tickers=[...])` + `get_corpus_table`

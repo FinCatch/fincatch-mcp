@@ -18,14 +18,17 @@ preserve exchange/share-class qualifiers and unresolved private-company identiti
 - Scenario / winners & losers / theme screening: call `analyze_scenario_impact` with
   a natural-language theme or shock (e.g. "copper shortage on grid and EV buildout")
   to get ranked winners, losers, mixed exposures, and second-order supply-chain ripples.
-- Hosted endpoints: `/mcp` exposes all 36 research tools (including signals and
-  graph templates); `/mcp/core` exposes 18 curated tools covering briefs, events,
-  relationships, cited filing corpus, claim verification, health, and usage.
+- Hosted endpoints: `/mcp/demo` exposes 9 read-only tools across 25 flagship tickers
+  with a 7-day lag and no API key required (IP rate-limited); `/mcp` exposes all 36
+  research tools (including signals and graph templates); `/mcp/core` exposes 18
+  curated tools covering briefs, events, relationships, cited filing corpus, claim
+  verification, health, and usage.
 - Point-in-time replay: `as_of` (ISO-8601 with timezone, or YYYY-MM-DD on signal
-  screens) filters event publication and signal dates. Structural graph relationships
-  (`get_company_relationships`, `compare_companies` overlap, `analyze_scenario_impact`
-  ripples) and indexed corpus versions currently reflect latest stored state, so do
-  not treat graph-expanded responses as strictly leakage-free historical snapshots yet.
+  screens) filters event publication, signal dates, and `get_company_relationships`
+  edges and evidence. Structural graph overlaps (`compare_companies` overlap,
+  `analyze_scenario_impact` ripples, `get_company_exposures` structural links) and
+  indexed corpus versions currently reflect latest stored state, so do not treat
+  those responses as strictly leakage-free historical snapshots yet.
 - Attention spikes & cross-sectional signals: call `screen_signals` (e.g.
   `sort_by="attention_z"`, `min_attention_z=2.0`) or `get_company_signals` for time
   series, and `get_company_pairs` for supply-chain lag or peer-divergence pairs.

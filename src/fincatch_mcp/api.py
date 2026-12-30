@@ -117,10 +117,19 @@ class FinCatchAPI:
             props = contract["input_schema"].get("properties") or {}
             if first_err.validator == "required":
                 required_fields = [k for k in (first_err.validator_value or []) if isinstance(k, str) and k not in arguments]
-                hint = f"Missing required field(s): {', '.join(required_fields[:5])}." if required_fields else "Missing required field."
+                if "ticker" in arguments and "tickers" in required_fields and "tickers" in props:
+                    if props["tickers"].get("type") == "string":
+                        hint = 'Use "tickers" (comma-separated string, e.g. "NVDA,AMD") instead of singular "ticker".'
+                    else:
+                        hint = 'Use "tickers" (array, e.g. ["NVDA"]) instead of singular "ticker".'
+                else:
+                    hint = f"Missing required field(s): {', '.join(required_fields[:5])}." if required_fields else "Missing required field."
             elif first_err.validator == "additionalProperties":
                 if "ticker" in arguments and "tickers" in props:
-                    hint = 'Use "tickers" (array, e.g. ["NVDA"]) instead of singular "ticker".'
+                    if props["tickers"].get("type") == "string":
+                        hint = 'Use "tickers" (comma-separated string, e.g. "NVDA,AMD") instead of singular "ticker".'
+                    else:
+                        hint = 'Use "tickers" (array, e.g. ["NVDA"]) instead of singular "ticker".'
                 else:
                     hint = "Unexpected argument key(s) not allowed by this tool's schema."
             elif first_err.validator == "oneOf" and name == "search_corpus":

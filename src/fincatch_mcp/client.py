@@ -13,7 +13,7 @@ from mcp.client.streamable_http import streamable_http_client
 import httpx2
 
 from .api import API_ORIGIN, load_key, redact
-from .catalog import CORE_TOOL_NAMES, SPECS
+from .catalog import CORE_TOOL_NAMES, DEMO_TOOL_NAMES, SPECS
 
 
 def server_parameters():
@@ -26,9 +26,14 @@ def emit(value):
     print(redact(json.dumps(value, indent=2, ensure_ascii=False)), flush=True)
 
 
-async def check(client, *, live=False, workflows=False, usage_only=False, core=False):
+async def check(client, *, live=False, workflows=False, usage_only=False, core=False, demo=False):
     tools = await client.list_tools()
-    expected = set(CORE_TOOL_NAMES) if core else {s.name for s in SPECS}
+    if demo:
+        expected = set(DEMO_TOOL_NAMES)
+    elif core:
+        expected = set(CORE_TOOL_NAMES)
+    else:
+        expected = {s.name for s in SPECS}
     if {t.name for t in tools.tools} != expected:
         raise RuntimeError("Tool discovery returned an unexpected catalogue.")
     resources = await client.list_resources()
@@ -38,6 +43,24 @@ async def check(client, *, live=False, workflows=False, usage_only=False, core=F
         raise RuntimeError("Invalid arguments were not rejected.")
     emit({"status": "pass", "check": "MCP connection, discovery, resource reading and validation",
           "tools": len(tools.tools), "resources": len(resources.resources), "api_requests": 0})
+    if demo:
+        if not live:
+            return
+        demo_jobs = [
+            ("get_api_health", {}),
+            ("get_company_brief", {"ticker": "NVDA"}),
+            ("get_company_relationships", {"ticker": "NVDA", "role": "supplier", "limit": 3, "evidence_limit": 1}),
+        ]
+        for name, arguments in demo_jobs:
+            result = await client.call_tool(name, arguments)
+            if result.is_error:
+                emit(result.model_dump(by_alias=True, exclude_none=True))
+                raise RuntimeError(f"Live demo tool {name!r} returned an error. No automatic retry was made.")
+            emit({"status": "pass", "check": name, "arguments": arguments})
+        emit({"status": "pass", "check": "live unauthenticated /mcp/demo round trips",
+              "requests": len(demo_jobs),
+              "note": "Demo mode covers 25 flagship tickers with a 7-day lag and IP rate limits; no API key was used."})
+        return
     if usage_only:
         result = await client.call_tool("get_usage", {})
         if result.is_error:
@@ -78,9 +101,19 @@ async def check(client, *, live=False, workflows=False, usage_only=False, core=F
 
 
 async def execute(args):
+    if args.demo and args.remote:
+        raise ValueError("--demo cannot be combined with --remote.")
+    if args.demo and args.core:
+        raise ValueError("--demo cannot be combined with --core.")
+    if args.demo and getattr(args, "workflows", False):
+        raise ValueError("--workflows is not supported with --demo; use --demo check --live.")
     async with AsyncExitStack() as stack:
         transport = server_parameters()
-        if args.remote:
+        if args.demo:
+            http = await stack.enter_async_context(httpx2.AsyncClient(
+                follow_redirects=False, trust_env=False, timeout=115))
+            transport = streamable_http_client(API_ORIGIN + "/mcp/demo", http_client=http)
+        elif args.remote:
             http = await stack.enter_async_context(httpx2.AsyncClient(
                 headers={"X-API-Key": load_key()}, follow_redirects=False, trust_env=False, timeout=115))
             mcp_path = "/mcp/core" if args.core else "/mcp"
@@ -100,13 +133,15 @@ async def execute(args):
             emit(result.model_dump(by_alias=True, exclude_none=True))
         else:
             await check(client, live=args.live or args.workflows, workflows=args.workflows,
-                        usage_only=args.remote and not (args.live or args.workflows), core=args.core)
+                        usage_only=args.remote and not args.demo and not (args.live or args.workflows),
+                        core=args.core, demo=args.demo)
     return 0
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--legacy", action="store_true", help="Test the older initialize-based MCP handshake")
+    parser.add_argument("--demo", action="store_true", help="Connect to https://api.fincatch.io/mcp/demo without an API key (9 tools, 25 flagship tickers, 7-day lag)")
     parser.add_argument("--remote", action="store_true", help="Connect to https://api.fincatch.io/mcp with your environment/file key")
     parser.add_argument("--core", action="store_true", help="Use the curated 18-tool /mcp/core endpoint when combined with --remote")
     subs = parser.add_subparsers(dest="command", required=True)
