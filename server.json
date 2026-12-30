@@ -3,7 +3,7 @@
   "name": "io.fincatch/fincatch",
   "title": "FinCatch",
   "description": "Research financial events, supply chains, and filings with verifiable citations.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "websiteUrl": "https://www.fincatch.io/api",
   "remotes": [
     {
@@ -23,7 +23,7 @@
     {
       "registryType": "pypi",
       "identifier": "fincatch-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
